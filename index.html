@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajith Lal — Senior QA Automation Engineer</title>
+<meta name="description" content="Ajith Lal — ISTQB-certified Senior QA Automation Engineer in Hamburg, Germany. AI-driven QA, Playwright, TypeScript, CI/CD quality gates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e16;
+    --bg-soft: #0f1522;
+    --card: #131b2c;
+    --card-hover: #182236;
+    --border: #223049;
+    --text: #e6edf7;
+    --muted: #93a3bc;
+    --faint: #64748b;
+    --accent: #38e1c6;
+    --accent-2: #7c9cff;
+    --accent-dim: rgba(56, 225, 198, 0.12);
+    --accent2-dim: rgba(124, 156, 255, 0.12);
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent); color: #04222b; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 14, 22, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s;
+  }
+  nav.scrolled { border-bottom-color: var(--border); }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 1rem; color: var(--text); letter-spacing: -0.02em; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+
+  /* ---------- Hero ---------- */
+  header {
+    position: relative;
+    padding: 170px 0 110px;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; pointer-events: none;
+    width: 640px; height: 640px; border-radius: 50%;
+    filter: blur(120px); opacity: .16;
+  }
+  .glow-1 { background: var(--accent); top: -220px; right: -140px; }
+  .glow-2 { background: var(--accent-2); bottom: -320px; left: -180px; }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;
+    color: var(--accent); background: var(--accent-dim);
+    border: 1px solid rgba(56,225,198,.25);
+    padding: 7px 16px; border-radius: 999px; margin-bottom: 26px;
+  }
+  .hero-kicker .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  h1 {
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 800; letter-spacing: -0.03em; line-height: 1.08;
+    margin-bottom: 18px;
+  }
+  h1 .grad {
+    background: linear-gradient(92deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub {
+    font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--muted);
+    max-width: 680px; margin-bottom: 14px; font-weight: 500;
+  }
+  .hero-desc { color: var(--faint); max-width: 640px; margin-bottom: 36px; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 26px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+    transition: transform .15s, box-shadow .15s, background .2s;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-2px); }
+  .btn-primary { background: linear-gradient(92deg, var(--accent), #2bbfd9); color: #04222b; box-shadow: 0 6px 24px rgba(56,225,198,.25); }
+  .btn-primary:hover { box-shadow: 0 10px 32px rgba(56,225,198,.4); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,.02); }
+  .btn-ghost:hover { background: rgba(255,255,255,.06); }
+  .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 820px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+  .stat .num {
+    font-family: 'JetBrains Mono', monospace; font-size: 1.65rem; font-weight: 600;
+    background: linear-gradient(92deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .stat .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 90px 0; position: relative; }
+  section.alt { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 12px;
+  }
+  h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .sec-intro { color: var(--muted); max-width: 700px; margin-bottom: 48px; }
+
+  /* ---------- AI focus cards ---------- */
+  .ai-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .ai-quote {
+    margin-top: 28px; padding: 30px 34px; border-radius: var(--radius);
+    background: linear-gradient(120deg, var(--accent-dim), var(--accent2-dim));
+    border: 1px solid rgba(56,225,198,.28);
+    font-size: 1.08rem; line-height: 1.7; color: var(--text);
+  }
+  .ai-quote .mark { color: var(--accent); font-size: 1.6rem; font-family: 'JetBrains Mono', monospace; margin-right: 6px; }
+  .ai-quote strong { color: var(--accent); font-weight: 600; }
+  .ai-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px 26px; transition: transform .2s, border-color .2s, background .2s;
+  }
+  .ai-card:hover { transform: translateY(-4px); border-color: rgba(56,225,198,.4); background: var(--card-hover); }
+  .ai-card .icon {
+    width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    background: var(--accent-dim); margin-bottom: 18px; font-size: 1.3rem;
+  }
+  .ai-card:nth-child(2) .icon { background: var(--accent2-dim); }
+  .ai-card h3 { font-size: 1.08rem; font-weight: 600; margin-bottom: 10px; }
+  .ai-card p { font-size: 0.92rem; color: var(--muted); }
+
+  /* ---------- Playwright ---------- */
+  .pw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+  .pw-feats { list-style: none; margin-top: 8px; }
+  .pw-feats li {
+    position: relative; padding: 14px 0 14px 40px; color: var(--muted);
+    border-bottom: 1px solid var(--border); font-size: 0.95rem;
+  }
+  .pw-feats li:last-child { border-bottom: none; }
+  .pw-feats li strong { color: var(--text); display: block; font-size: 1rem; margin-bottom: 2px; }
+  .pw-feats li::before {
+    content: '▸'; position: absolute; left: 8px; top: 14px;
+    color: var(--accent); font-size: 1.1rem;
+  }
+  .code-card {
+    background: #0c1120; border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  }
+  .code-head {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 16px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,.02);
+  }
+  .code-head .cdot { width: 11px; height: 11px; border-radius: 50%; }
+  .code-head .fname { margin-left: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--faint); }
+  .code-card pre {
+    padding: 20px 22px; overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; line-height: 1.75;
+    color: #c6d3e8;
+  }
+  .code-card .kw { color: #7c9cff; }
+  .code-card .str { color: #38e1c6; }
+  .code-card .fn { color: #f0c674; }
+  .code-card .cm { color: #5b6b84; font-style: italic; }
+
+  /* ---------- Skills ---------- */
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .skill-group {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px 24px;
+  }
+  .skill-group h3 {
+    font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--accent-2); margin-bottom: 14px; font-family: 'JetBrains Mono', monospace;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 0.82rem; padding: 5px 13px; border-radius: 999px;
+    background: rgba(255,255,255,.04); border: 1px solid var(--border); color: var(--text);
+    transition: border-color .2s, background .2s;
+  }
+  .tag:hover { border-color: var(--accent); background: var(--accent-dim); }
+
+  /* ---------- Experience timeline ---------- */
+  .timeline { position: relative; padding-left: 36px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--border));
+  }
+  .job { position: relative; margin-bottom: 48px; }
+  .job:last-child { margin-bottom: 0; }
+  .job::before {
+    content: ''; position: absolute; left: -35px; top: 8px; width: 16px; height: 16px;
+    border-radius: 50%; background: var(--bg); border: 3px solid var(--accent);
+  }
+  .job:nth-child(even)::before { border-color: var(--accent-2); }
+  .job-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 4px; }
+  .job h3 { font-size: 1.2rem; font-weight: 700; }
+  .job .period {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent);
+    background: var(--accent-dim); padding: 3px 12px; border-radius: 999px;
+  }
+  .job .company { color: var(--muted); font-weight: 500; font-size: 0.95rem; margin-bottom: 14px; }
+  .job ul { list-style: none; }
+  .job li {
+    position: relative; padding-left: 22px; color: var(--muted);
+    font-size: 0.93rem; margin-bottom: 9px;
+  }
+  .job li::before { content: '▹'; position: absolute; left: 0; color: var(--accent); }
+  .job li strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- Education ---------- */
+  .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .edu-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 26px;
+  }
+  .edu-card .deg { font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
+  .edu-card .inst { color: var(--muted); font-size: 0.92rem; }
+  .edu-card .yrs { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent-2); margin-top: 10px; }
+
+  /* ---------- Contact ---------- */
+  .contact-wrap { text-align: center; max-width: 620px; margin: 0 auto; }
+  .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; }
+  .contact-links .btn { font-size: 0.9rem; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 30px 0; text-align: center;
+    color: var(--faint); font-size: 0.85rem;
+  }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .ai-grid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid { grid-template-columns: 1fr; }
+    .pw-grid { grid-template-columns: 1fr; gap: 32px; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .nav-links {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; gap: 0; background: var(--bg-soft);
+      border-bottom: 1px solid var(--border); padding: 8px 0;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { padding: 12px 24px; }
+    .nav-toggle { display: block; }
+    header { padding: 130px 0 80px; }
+    section { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">ajith<span>.</span>lal<span class="mono" style="color:var(--faint)"> /qa</span></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#ai-qa">AI-Driven QA</a></li>
+      <li><a href="#playwright">Playwright</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-glow glow-1"></div>
+  <div class="hero-glow glow-2"></div>
+  <div class="container">
+    <div class="hero-kicker"><span class="dot"></span> Available in Hamburg, Germany · Open to opportunities</div>
+    <h1>Ajith Lal<br><span class="grad">AI-Driven Quality Engineering.</span></h1>
+    <p class="hero-sub">Senior QA Automation Engineer — Test Strategy, CI/CD Quality Gates &amp; AI-Driven QA · Playwright · TypeScript</p>
+    <p class="hero-desc">ISTQB-certified engineer with 10+ years owning software quality end-to-end. I build test automation from strategy down to code — and I treat it as an engineering product with architecture, conventions, and a maintenance strategy, not a script collection. AI is integrated across my entire QA lifecycle.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contact">Get in touch →</a>
+      <a class="btn btn-ghost" href="#experience">View experience</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">10+</div><div class="lbl">Years in QA</div></div>
+      <div class="stat"><div class="num">ISTQB</div><div class="lbl">Certified</div></div>
+      <div class="stat"><div class="num" style="font-size:1.28rem; line-height:2.2rem;">Playwright</div><div class="lbl">Frameworks built from scratch</div></div>
+      <div class="stat"><div class="num">AI</div><div class="lbl">Agentic testing tools</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="ai-qa" class="alt">
+  <div class="container">
+    <div class="sec-label reveal">// The differentiator</div>
+    <h2 class="reveal">AI across the entire QA lifecycle</h2>
+    <p class="sec-intro reveal">Not AI as a buzzword — a working system, refined as an embedded consultant across real projects: AI accelerates every stage of my QA workflow, and I test the AI systems themselves.</p>
+    <div class="ai-grid">
+      <div class="ai-card reveal">
+        <div class="icon">🧠</div>
+        <h3>AI-Powered Test Design</h3>
+        <p>Langdock with Claude Opus, fed the complete story context — PRD, Confluence pages, Figma designs — generates test cases across happy paths, edge cases, security, and data integrity. The AI gives me breadth; I curate every case for meaningful validation.</p>
+      </div>
+      <div class="ai-card reveal">
+        <div class="icon">⚡</div>
+        <h3>AI-Written Automation</h3>
+        <p>Claude Code, driven by a strict project CLAUDE.md that encodes our conventions — POM structure, fixtures, assertion standards. I provide the scenarios and validation intent; it writes the Playwright code; my review verifies the assertions check what actually matters.</p>
+      </div>
+      <div class="ai-card reveal">
+        <div class="icon">🔍</div>
+        <h3>AI-Assisted Failure Triage</h3>
+        <p>Playwright Trace Viewer plus GitHub Copilot and Claude Code to analyze trace files and diagnose failures faster — including a hands-on evaluation of Playwright's agentic workflow for planning, writing, and healing tests autonomously.</p>
+      </div>
+      <div class="ai-card reveal">
+        <div class="icon">🛡️</div>
+        <h3>Testing the AI Itself</h3>
+        <p>Prompt injection and adversarial red-team evaluations of AI content pipelines, plus output validation strategies covering accuracy, consistency, and safety — turning "looks fine" into enforceable quality gates.</p>
+      </div>
+    </div>
+    <div class="ai-quote reveal">
+      <span class="mark">//</span> The common thread: I treat AI output as <strong>untrusted input</strong>. A hallucinated selector fails loudly on the first run — but a weak assertion passes silently forever. So my review always targets the validation.
+    </div>
+  </div>
+</section>
+
+<section id="playwright">
+  <div class="container">
+    <div class="sec-label reveal">// Signature tool</div>
+    <h2 class="reveal">Playwright, engineered from scratch</h2>
+    <p class="sec-intro reveal">My primary stack for years: Playwright with TypeScript on a Page Object Model architecture. I own the full ecosystem around it — CI/CD integration, merge gates, flaky-test handling, and parallelization for fast, trusted feedback.</p>
+    <div class="pw-grid">
+      <ul class="pw-feats">
+        <li class="reveal"><strong>E2E frameworks from day one</strong> Complete Playwright (TypeScript) test infrastructures built from zero for greenfield platforms — POM architecture, fixtures, and assertion conventions covering frontend, backend, and API layers.</li>
+        <li class="reveal"><strong>Fast, trusted feedback</strong> Parallelised suites with merge gates and deliberate flaky-test handling, running in GitHub Actions and GitLab CI — so a green build is a build the team can trust.</li>
+        <li class="reveal"><strong>Beyond the browser</strong> Playwright API testing, multi-browser coverage, and BrowserStack cross-device runs from a single codebase.</li>
+        <li class="reveal"><strong>Deep debugging &amp; stability</strong> Trace Viewer for root-cause analysis, and data-testid instrumentation of Vue.js components for stable, maintainable selectors.</li>
+      </ul>
+      <div class="code-card reveal">
+        <div class="code-head">
+          <span class="cdot" style="background:#ff5f57"></span>
+          <span class="cdot" style="background:#febc2e"></span>
+          <span class="cdot" style="background:#28c840"></span>
+          <span class="fname">e2e/publishing.spec.ts</span>
+        </div>
+        <pre><span class="kw">import</span> { test, expect } <span class="kw">from</span> <span class="str">'@playwright/test'</span>;
+
+<span class="cm">// Quality gate: AI-generated article pipeline</span>
+test(<span class="str">'publishes validated AI content'</span>,
+  <span class="kw">async</span> ({ page, request }) =&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> request.<span class="fn">post</span>(<span class="str">'/api/articles/generate'</span>, {
+    data: { topic: <span class="str">'launch'</span> },
+  });
+  <span class="fn">expect</span>(res.<span class="fn">ok</span>()).<span class="fn">toBeTruthy</span>();
+
+  <span class="kw">await</span> page.<span class="fn">goto</span>(<span class="str">'/editor'</span>);
+  <span class="kw">await</span> <span class="fn">expect</span>(page.<span class="fn">getByTestId</span>(<span class="str">'article-status'</span>))
+    .<span class="fn">toHaveText</span>(<span class="str">'Validated ✓'</span>);
+});</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="sec-label reveal">// Toolbox</div>
+    <h2 class="reveal">Core competencies</h2>
+    <p class="sec-intro reveal">A full-stack quality toolkit — from browser automation and API validation to CI/CD pipelines and accessibility.</p>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <h3>Test Automation</h3>
+        <div class="tags"><span class="tag">Playwright (TypeScript)</span><span class="tag">Selenium (Java)</span><span class="tag">Test Evolve</span><span class="tag">Cucumber / Gherkin (BDD)</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>AI &amp; Agentic Tools</h3>
+        <div class="tags"><span class="tag">Claude Code</span><span class="tag">GitHub Copilot</span><span class="tag">Langdock (Claude Opus)</span><span class="tag">Prompt injection &amp; red-teaming</span><span class="tag">AI content quality gates</span><span class="tag">Adversarial evaluation</span><span class="tag">AI-assisted test generation</span><span class="tag">Agentic test maintenance</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Languages</h3>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Java</span><span class="tag">Python (basic)</span><span class="tag">Vue.js (test instrumentation)</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>API &amp; Backend</h3>
+        <div class="tags"><span class="tag">Playwright API testing</span><span class="tag">Postman</span><span class="tag">REST API validation</span><span class="tag">Oracle SQL</span><span class="tag">MS SQL Server</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>CI/CD &amp; DevOps</h3>
+        <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">GitLab CI</span><span class="tag">Jenkins</span><span class="tag">Docker</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Cross-Browser &amp; Accessibility</h3>
+        <div class="tags"><span class="tag">BrowserStack</span><span class="tag">Playwright multi-browser</span><span class="tag">Manual WCAG checks</span><span class="tag">Keyboard navigation</span><span class="tag">WAVE evaluation</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Test Management</h3>
+        <div class="tags"><span class="tag">Jira</span><span class="tag">TestRail</span><span class="tag">qTest</span><span class="tag">TestLink</span><span class="tag">Confluence</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Methodologies</h3>
+        <div class="tags"><span class="tag">Agile (Scrum / Kanban)</span><span class="tag">Shift-Left</span><span class="tag">Risk-based testing</span><span class="tag">TDD</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="alt">
+  <div class="container">
+    <div class="sec-label reveal">// Track record</div>
+    <h2 class="reveal">Professional experience</h2>
+    <p class="sec-intro reveal">From enterprise testing at scale to sole QA ownership in startups to AI-platform quality — a decade of embedding quality from day one.</p>
+    <div class="timeline">
+      <div class="job reveal">
+        <div class="job-head"><h3>QA Automation Engineer</h3><span class="period">Jun 2025 – Present</span></div>
+        <div class="company">Forte Digital GmbH (client: Bauer Media Group) · Hamburg, Germany</div>
+        <ul>
+          <li>Full QA ownership from scratch on <strong>Bauer Spark</strong>, an AI-assisted editorial platform: defined the quality gates and designed a QA strategy suited to the product landscape, together with product and engineering.</li>
+          <li>Built a <strong>quality-gate architecture</strong> spanning unit and integration through functional, accessibility, performance, security, and observability — sequenced by risk, not installed as a checklist.</li>
+          <li>Built and maintain <strong>E2E test infrastructure with Playwright (TypeScript)</strong>, enabling automated regression across multiple integrated systems.</li>
+          <li>Conducted <strong>prompt injection and adversarial red-team evaluations</strong> of AI content-generation pipelines; defined AI output validation strategies for accuracy, consistency, and safety.</li>
+          <li>Use agentic AI tools (<strong>Claude Code, GitHub Copilot</strong>) to accelerate test authoring, coverage analysis, and maintenance across the team.</li>
+          <li>Ran cross-browser/cross-device testing via BrowserStack and accessibility testing through manual WCAG checks, keyboard-navigation validation, and WAVE.</li>
+          <li>Created transparency through meaningful <strong>quality metrics</strong> reported to product and engineering stakeholders; as an <strong>embedded consultant</strong>, built credibility quickly and influenced quality practices across international teams (UK, Poland, Germany) without formal authority.</li>
+          <li>Reviewed and drafted UAT test cases with business stakeholders; mentored junior QA engineers on automation and AI testing methodologies.</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <div class="job-head"><h3>Software Quality Engineer (Solo QA)</h3><span class="period">Mar 2023 – Mar 2025</span></div>
+        <div class="company">H&amp;F Solutions · Bibertal, Bavaria, Germany</div>
+        <ul>
+          <li><strong>Sole QA owner</strong>: designed and implemented the full QA process from scratch in a startup environment, applying a "you build it, you run it" ownership model.</li>
+          <li>Built and maintained an end-to-end <strong>Playwright + TypeScript automation framework</strong> with parallelised suites for faster feedback cycles.</li>
+          <li>Introduced <strong>shift-left testing</strong>, reducing defect leakage and enabling earlier bug detection during development.</li>
+          <li>Instrumented Vue.js components with data-testid attributes to enable stable, maintainable automation.</li>
+          <li>Performed API testing with Postman; used Playwright Trace Viewer for detailed debugging and root-cause analysis.</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <div class="job-head"><h3>Senior QA Automation Engineer</h3><span class="period">Feb 2020 – Nov 2022</span></div>
+        <div class="company">OLR · Bengaluru, India</div>
+        <ul>
+          <li>Designed automated testing solutions for <strong>large-scale enterprise applications</strong> using Selenium and Java.</li>
+          <li>Implemented a <strong>BDD framework with Cucumber</strong> — Gherkin scenarios that gave product, engineering, and QA a shared language for acceptance criteria, so quality conversations happened before the code was written.</li>
+          <li>Mentored junior QA engineers on automation best practices and framework design patterns.</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <div class="job-head"><h3>Test Engineer</h3><span class="period">Sep 2014 – Jan 2020</span></div>
+        <div class="company">Infosys · Trivandrum, Kerala, India</div>
+        <ul>
+          <li>Executed functional, regression, smoke, sanity, and database testing across enterprise software products.</li>
+          <li>Validated backend data integrity via <strong>Oracle SQL and MS SQL Server</strong>.</li>
+          <li>Collaborated with development and business teams under Agile and Waterfall methodologies.</li>
+          <li>Managed the defect lifecycle in Jira and Mantis; maintained test cases in TestLink.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <div class="sec-label reveal">// Foundations</div>
+    <h2 class="reveal">Education &amp; languages</h2>
+    <div class="edu-grid" style="margin-top: 40px;">
+      <div class="edu-card reveal">
+        <div class="deg">Master of Computer Applications (MCA)</div>
+        <div class="inst">Computational Science · Bharathiar University</div>
+        <div class="yrs">2016 – 2019</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="deg">Bachelor of Science (BSc) — Physics</div>
+        <div class="inst">Christ University, Bangalore</div>
+        <div class="yrs">2011 – 2014</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="deg">ISTQB Certified</div>
+        <div class="inst">International Software Testing Qualifications Board</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="deg">Languages</div>
+        <div class="inst">English (Full Professional) · German (Conversational, improving)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="container contact-wrap">
+    <div class="sec-label reveal">// Contact</div>
+    <h2 class="reveal">Quality as part of how software is built — not a phase at the end.</h2>
+    <p class="sec-intro reveal" style="margin: 0 auto;">Whether you're shipping a greenfield AI platform or hardening an existing product at scale, I'd love to talk about how quality engineering and AI-augmented QA can make a visible difference.</p>
+    <div class="contact-links reveal">
+      <a class="btn btn-primary" href="mailto:ajithelengical@gmail.com">✉ ajithelengical@gmail.com</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/ajith-lal-qa" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/ajithcoder" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="reveal" style="margin-top: 28px; color: var(--faint); font-size: 0.9rem;">📍 Hamburg, Germany</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 Ajith Lal · Senior QA Automation Engineer · Hamburg, Germany</div>
+</footer>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+
+  // Mobile menu
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
